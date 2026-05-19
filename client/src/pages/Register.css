@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter",sans-serif;
+}
+
+body{
+    overflow:hidden;
+}
+
+/* MAIN BACKGROUND */
+
+.register-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+    linear-gradient(
+        135deg,
+        #020617,
+        #0f172a,
+        #111827
+    );
+}
+
+/* ANIMATED GLOW */
+
+.register-container::before{
+    content:"";
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:
+    radial-gradient(circle,
+    rgba(59,130,246,0.35),
+    transparent 70%);
+    top:-250px;
+    left:-250px;
+    animation:moveGlow 8s ease-in-out infinite alternate;
+}
+
+/* SECOND GLOW */
+
+.register-container::after{
+    content:"";
+    position:absolute;
+    width:650px;
+    height:650px;
+    background:
+    radial-gradient(circle,
+    rgba(168,85,247,0.30),
+    transparent 70%);
+    bottom:-250px;
+    right:-250px;
+    animation:moveGlow2 10s ease-in-out infinite alternate;
+}
+
+/* GRID LINES */
+
+.grid-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    z-index:1;
+}
+
+/* REGISTER CARD */
+
+.register-card{
+    width:440px;
+    padding:38px;
+    border-radius:30px;
+    background:rgba(15,23,42,0.82);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.5),
+    0 0 35px rgba(59,130,246,0.15);
+    z-index:10;
+    position:relative;
+    animation:cardShow 0.8s ease;
+}
+
+/* TOP GRADIENT */
+
+.register-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+    border-radius:30px 30px 0 0;
+    background:
+    linear-gradient(
+        90deg,
+        #06b6d4,
+        #3b82f6,
+        #8b5cf6
+    );
+}
+
+/* TITLE */
+
+.register-card h1{
+    text-align:center;
+    color:white;
+    font-size:32px;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+/* SUBTITLE */
+
+.subtitle{
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+/* INPUT */
+
+.register-card input,
+.register-card select{
+    width:100%;
+    padding:15px;
+    margin-bottom:16px;
+    border:none;
+    border-radius:16px;
+    background:#1e293b;
+    color:white;
+    font-size:14px;
+    transition:0.3s;
+    border:1px solid transparent;
+}
+
+.register-card input::placeholder{
+    color:#94a3b8;
+}
+
+.register-card input:focus,
+.register-card select:focus{
+    outline:none;
+    border:1px solid #38bdf8;
+    background:#0f172a;
+    transform:translateY(-2px);
+    box-shadow:
+    0 0 15px rgba(56,189,248,0.25);
+}
+
+/* SELECT OPTION */
+
+.register-card select option{
+    background:#0f172a;
+    color:white;
+}
+
+/* BUTTON */
+
+.register-card button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:16px;
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+.register-card button:hover{
+    transform:translateY(-3px);
+    box-shadow:
+    0 12px 25px rgba(124,58,237,0.35);
+}
+
+/* LOGIN TEXT */
+
+.bottom-text{
+    margin-top:22px;
+    text-align:center;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+.bottom-text span{
+    color:#38bdf8;
+    margin-left:5px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.bottom-text span:hover{
+    color:#7dd3fc;
+}
+
+/* ANIMATION */
+
+@keyframes cardShow{
+
+    from{
+        opacity:0;
+        transform:
+        translateY(40px)
+        scale(0.95);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        translateY(0)
+        scale(1);
+    }
+}
+
+@keyframes moveGlow{
+
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(70px);
+    }
+}
+
+@keyframes moveGlow2{
+
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(-70px);
+    }
+}
