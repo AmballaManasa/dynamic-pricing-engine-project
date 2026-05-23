@@ -1,26 +1,32 @@
-import { Outlet } from "react-router-dom";
-import { Link } from "react-router-dom";
+import Box from '@mui/material/Box'
+import { useState } from 'react'
+import { Outlet } from 'react-router-dom'
+import { Navbar } from '@/components/Navbar'
+import { Sidebar } from '@/components/Sidebar'
+import { DRAWER_WIDTH } from '@/utils/constants'
 
-export default function MainLayout() {
-    return (
-        <div className="flex min-h-screen bg-gray-100">
-            <aside className="w-64 bg-black text-white p-5 min-h-screen">
-  <h1 className="text-2xl font-bold mb-10">
-    Pricing Engine
-  </h1>
+export function MainLayout() {
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  <div className="flex flex-col gap-4">
-    <Link to="/">Dashboard</Link>
+  return (
+    <Box className="flex min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+      <Sidebar
+        mobileOpen={mobileOpen}
+        onMobileClose={() => setMobileOpen(false)}
+      />
 
-    <Link to="/simulator">
-      Simulator
-    </Link>
-    <Link to ="/rules">Rule Builder</Link>
-  </div>
-</aside>
-            <main className="flex-1 p-6">
-                <Outlet />
-            </main>
-        </div>
-    );
+      <Box
+        component="main"
+        className="flex min-h-screen flex-1 flex-col overflow-x-hidden"
+        sx={{ width: { md: `calc(100% - ${DRAWER_WIDTH}px)` } }}
+      >
+        <Navbar onMenuClick={() => setMobileOpen(true)} />
+        {/* Only include spacer if navbar was fixed, but it is sticky. We add standard flex layouts */}
+        <Box className="flex-1 p-4 sm:p-6 md:p-8">
+          <Outlet />
+        </Box>
+      </Box>
+    </Box>
+  )
 }
+
